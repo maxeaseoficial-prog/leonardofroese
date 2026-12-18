@@ -2,8 +2,6 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
-  BarChart3,
-  BookOpen,
   Briefcase,
   Calculator,
   Sparkles,
@@ -476,41 +474,45 @@ function ManualLanding() {
         <section className="sec calc" aria-labelledby="calc-title">
           <div className="wrap">
             <div className="calc-head">
-              <div className="calc-art" {...rv("pop", 0)} aria-hidden="true">
-                <span className="calc-glow" />
-                <span className="calc-icon"><Calculator size={84} strokeWidth={1.6} /></span>
-                <span className="chip c1"><TrendingDown size={20} strokeWidth={2.4} /></span>
-                <span className="chip c2"><BarChart3 size={20} strokeWidth={2.4} /></span>
-                <span className="chip c3"><Scale size={20} strokeWidth={2.4} /></span>
+              <div className="calc-art" {...rv("pop", 0)}>
+                <span className="calc-glow" aria-hidden="true" />
+                <img
+                  src="/images/manual/calculadora.webp"
+                  alt="Calculadora Simulador de preço 2027"
+                  width={640}
+                  height={698}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div {...rv("up", 1)}>
-                <span className="kicker">Calculadora de preço</span>
+                <span className="kicker">Calculadora de preço 2027</span>
                 <h2 id="calc-title">Descubra quanto a virada muda a margem de cada produto.</h2>
                 <p>
-                  É uma ferramenta online que faz a conta por você. Você escolhe o regime da empresa, o que vende e de
+                  É um sistema online que faz a conta por você. Você escolhe o regime da empresa, o que vende e de
                   quem compra, digita o preço e o custo, e ela mostra a margem de hoje, a margem em 2027 e o preço
                   para manter o lucro.
                 </p>
                 <ul className="calc-list">
                   <li><Check size={18} strokeWidth={3} aria-hidden="true" /> Funciona para Simples, Presumido e Real</li>
                   <li><Check size={18} strokeWidth={3} aria-hidden="true" /> Compara hoje e 2027, linha por linha</li>
-                  <li><Check size={18} strokeWidth={3} aria-hidden="true" /> Tem passo a passo dentro da ferramenta</li>
+                  <li><Check size={18} strokeWidth={3} aria-hidden="true" /> Tem passo a passo dentro do sistema</li>
                 </ul>
               </div>
             </div>
 
             <div className="offers">
               <div className="offer" {...rv("up", 0)}>
-                <span className="offer-ico"><BookOpen size={26} strokeWidth={2.2} aria-hidden="true" /></span>
+                <img className="offer-img" src="/images/manual/oferta-livro.webp" alt="Livro Manual de Sobrevivência 2027 para Empresários" width={520} height={564} loading="lazy" decoding="async" />
                 <h3>Só o livro</h3>
                 <p>O guia completo em PDF, com o passo a passo, o calendário e o checklist.</p>
                 <BuyButton id="buy-book" href={CHECKOUT_URL_BOOK} label="Quero só o livro" />
               </div>
               <div className="offer best" {...rv("up", 1)}>
                 <span className="offer-badge"><Sparkles size={15} strokeWidth={2.6} aria-hidden="true" /> Mais completo</span>
-                <span className="offer-ico"><Calculator size={26} strokeWidth={2.2} aria-hidden="true" /></span>
+                <img className="offer-img" src="/images/manual/oferta-livro-calculadora.webp" alt="Livro Manual de Sobrevivência 2027 com a calculadora Simulador de preço" width={620} height={690} loading="lazy" decoding="async" />
                 <h3>Livro + calculadora</h3>
-                <p>O guia em PDF e a calculadora para aplicar a teoria nos seus produtos.</p>
+                <p>O guia em PDF e o sistema da calculadora para aplicar a teoria nos seus produtos.</p>
                 <BuyButton id="buy-bundle" href={CHECKOUT_URL_BUNDLE} label="Quero o livro e a calculadora" />
               </div>
             </div>
