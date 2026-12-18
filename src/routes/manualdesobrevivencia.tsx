@@ -456,17 +456,14 @@ function ManualLanding() {
         <section className="sec dark" aria-labelledby="author-title">
           <div className="wrap author">
             <div className="photo" {...rv("left", 0)}>
-              <div className="halo" aria-hidden="true" />
               <img
                 src="/images/manual/leonardo-cut.webp"
                 alt="Leonardo Froese, empresário e fundador da Cáliber"
                 width={865}
-                height={1158}
+                height={926}
                 loading="lazy"
                 decoding="async"
               />
-              <span className="tag tag-a"><Building2 size={18} strokeWidth={2.4} aria-hidden="true" /> Fundador da Cáliber</span>
-              <span className="tag tag-b"><MapPin size={18} strokeWidth={2.4} aria-hidden="true" /> Cuiabá, MT</span>
             </div>
             <div className="bio">
               <span className="kicker">Quem escreveu</span>

@@ -1355,3 +1355,18 @@
     bottom: 4%;
   }
 }
+
+.mdsp .author .photo {
+  min-height: 0;
+  align-self: end;
+}
+.mdsp .author .photo .halo,
+.mdsp .author .tag {
+  display: none;
+}
+.mdsp .sec.dark .author .photo img {
+  width: min(520px, 100%);
+  max-width: 100%;
+  -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+}
