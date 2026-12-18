@@ -25,14 +25,8 @@
 .mdsp *::after {
   box-sizing: border-box;
 }
-.mdsp::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background: url("/images/manual/papel.jpg") center / cover no-repeat;
-  opacity: 0.9;
-  pointer-events: none;
+.mdsp {
+  background: #ece1ca url("/images/manual/papel.jpg") center top / 900px auto repeat;
 }
 .mdsp > * {
   position: relative;
@@ -207,7 +201,6 @@
   width: min(430px, 100%);
   height: auto;
   filter: drop-shadow(0 28px 30px rgba(37, 35, 31, 0.35));
-  animation: mdsp-float 6s ease-in-out infinite;
 }
 @keyframes mdsp-float {
   0%,
@@ -896,7 +889,6 @@
   box-shadow: 0 14px 30px rgba(37, 35, 31, 0.18);
 }
 .mdsp .swap-arrow svg {
-  animation: mdsp-nudge 1.8s ease-in-out infinite;
 }
 @keyframes mdsp-nudge {
   0%,
@@ -1084,7 +1076,6 @@
   font-size: 18px;
 }
 .mdsp .cd-title svg {
-  animation: mdsp-tick 1s steps(1) infinite;
 }
 @keyframes mdsp-tick {
   50% {
@@ -1386,4 +1377,21 @@
 .mdsp .mid-cta .buy-note {
   justify-content: center;
   margin-top: 22px;
+}
+
+/* Desempenho: ring desligado, seções abaixo da dobra só renderizam quando perto da tela */
+.mdsp .buy-wrap::before {
+  display: none;
+}
+.mdsp .pain,
+.mdsp .who-sec,
+.mdsp .final,
+.mdsp .legal {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+.mdsp .hero .book img,
+.mdsp .sec.dark .author .photo img,
+.mdsp .inside .shot img {
+  transform: translateZ(0);
 }
