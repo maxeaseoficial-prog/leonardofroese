@@ -4,17 +4,21 @@ import {
   ArrowRight,
   Briefcase,
   Calculator,
+  Building2,
   CalendarDays,
   Check,
+  Clock,
   ClipboardCheck,
   FileText,
   ListChecks,
   Lock,
+  MapPin,
   Package,
   Route as RouteIcon,
   Scale,
   Store,
   TrendingDown,
+  TrendingUp,
   Wallet,
 } from "lucide-react";
 import "@/features/manual-2027/manual.css";
@@ -59,18 +63,53 @@ function rv(kind: RevealKind = "up", i = 0) {
   return { "data-reveal": kind, style: { "--i": i } as CSSProperties };
 }
 
+// Virada do ano, horário de Brasília (UTC-3, sem horário de verão).
+const NEW_YEAR = Date.parse("2027-01-01T00:00:00-03:00");
+
+function Countdown() {
+  const [left, setLeft] = useState<number | null>(null);
+  useEffect(() => {
+    const tick = () => setLeft(Math.max(0, NEW_YEAR - Date.now()));
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  const t = left === null ? null : Math.floor(left / 1000);
+  const parts = [
+    { v: t === null ? null : Math.floor(t / 86400), l: "dias" },
+    { v: t === null ? null : Math.floor((t % 86400) / 3600), l: "horas" },
+    { v: t === null ? null : Math.floor((t % 3600) / 60), l: "min" },
+    { v: t === null ? null : t % 60, l: "seg" },
+  ];
+  return (
+    <div className="countdown" role="timer" aria-label="Tempo até a virada para 2027, horário de Brasília">
+      <div className="cd-inner">
+        <span className="cd-title">
+          <Clock size={20} strokeWidth={2.6} aria-hidden="true" />
+          Cronômetro da taxação
+        </span>
+        <span className="cd-units">
+          {parts.map((p) => (
+            <span className="cd-unit" key={p.l}>
+              <b>{p.v === null ? "--" : String(p.v).padStart(2, "0")}</b>
+              <small>{p.l}</small>
+            </span>
+          ))}
+        </span>
+        <span className="cd-note">até a virada para 2027</span>
+      </div>
+    </div>
+  );
+}
+
 function BuyButton({ id }: { id: string }) {
   return (
-    <a
-      id={id}
-      className="buy"
-      href={CHECKOUT_URL}
-      onClick={trackCheckout}
-      rel="noopener"
-    >
-      {BUTTON_LABEL}
-      <ArrowRight size={24} strokeWidth={2.6} aria-hidden="true" />
-    </a>
+    <span className="buy-wrap">
+      <a id={id} className="buy" href={CHECKOUT_URL} onClick={trackCheckout} rel="noopener">
+        {BUTTON_LABEL}
+        <ArrowRight size={24} strokeWidth={2.6} aria-hidden="true" />
+      </a>
+    </span>
   );
 }
 
@@ -235,6 +274,7 @@ function ManualLanding() {
 
   return (
     <div className="mdsp" ref={rootRef}>
+      <Countdown />
       <header className="top">
         <div className="wrap">
           <div className="brand">
@@ -248,13 +288,17 @@ function ManualLanding() {
       <main>
         <div className="wrap banner-wrap">
           <div className="banner" {...rv("pop", 0)}>
-            <img
-              src="/images/manual/banner.webp"
-              alt="Manual de Sobrevivência 2027 para Empresários: o passo a passo para se preparar para a reforma tributária, por Leonardo Froese"
-              width={1800}
-              height={623}
-              fetchPriority="high"
-            />
+            <picture>
+              <source media="(max-width: 900px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+              <img
+                src="/images/manual/banner.webp"
+                alt="Manual de Sobrevivência 2027 para Empresários: o passo a passo para se preparar para a reforma tributária, por Leonardo Froese"
+                width={1600}
+                height={554}
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
           </div>
         </div>
         <section className="hero" aria-labelledby="hero-title">
@@ -276,13 +320,17 @@ function ManualLanding() {
               </ul>
             </div>
             <div className="book" {...rv("pop", 2)}>
-              <img
-                src="/images/manual/livro-em-pe.webp"
-                alt="Capa do livro Manual de Sobrevivência 2027 para Empresários, de Leonardo Froese"
-                width={900}
-                height={1349}
-                fetchPriority="high"
-              />
+              <picture>
+                <source media="(min-width: 901px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+                <img
+                  src="/images/manual/livro-em-pe.webp"
+                  alt="Capa do livro Manual de Sobrevivência 2027 para Empresários, de Leonardo Froese"
+                  width={720}
+                  height={1080}
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </picture>
             </div>
           </div>
         </section>
@@ -359,11 +407,12 @@ function ManualLanding() {
           <div className="wrap inside">
             <div className="shot" {...rv("left", 0)}>
               <img
-                src="/images/manual/livro-deitado.webp"
-                alt="Livro Manual de Sobrevivência 2027 deitado, mostrando a capa e a lombada"
-                width={1200}
-                height={800}
+                src="/images/manual/livro-em-pe.webp"
+                alt="Livro Manual de Sobrevivência 2027 para Empresários, de Leonardo Froese"
+                width={720}
+                height={1080}
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <div>
@@ -403,29 +452,45 @@ function ManualLanding() {
         <section className="sec dark" aria-labelledby="author-title">
           <div className="wrap author">
             <div className="photo" {...rv("left", 0)}>
+              <div className="halo" aria-hidden="true" />
               <img
-                src="/images/manual/leonardo.webp"
+                src="/images/manual/leonardo-cut.webp"
                 alt="Leonardo Froese, empresário e fundador da Cáliber"
-                width={800}
-                height={1224}
+                width={865}
+                height={1158}
                 loading="lazy"
+                decoding="async"
               />
+              <span className="tag tag-a"><Building2 size={18} strokeWidth={2.4} aria-hidden="true" /> Fundador da Cáliber</span>
+              <span className="tag tag-b"><MapPin size={18} strokeWidth={2.4} aria-hidden="true" /> Cuiabá, MT</span>
             </div>
-            <div>
+            <div className="bio">
               <span className="kicker">Quem escreveu</span>
               <h2 id="author-title">Leonardo Froese</h2>
-              <p style={{ marginTop: 14 }}>
+              <p className="lead">
                 Empresário e fundador da <strong>Cáliber</strong>, empresa de controladoria estratégica e estruturação de
-                negócios, em Cuiabá. Não é consultor: entra na empresa, fecha o mês junto com o time e responde pelo
-                número.
+                negócios. Não é consultor: entra na empresa, fecha o mês junto com o time e responde pelo número.
               </p>
               <blockquote>
-                “Dono não quer manual, sistema nem gente treinada. Dono quer resultado. O resto é meio.”
+                <span className="qmark" aria-hidden="true">“</span>
+                Dono não quer manual, sistema nem gente treinada. Dono quer resultado. O resto é meio.
               </blockquote>
               <div className="stats">
-                <div className="stat" {...rv("pop", 0)}><b data-count="450" data-suf="+">450+</b><span>empresas estruturadas na prática</span></div>
-                <div className="stat" {...rv("pop", 1)}><b data-count="10">10</b><span>estados</span></div>
-                <div className="stat" {...rv("pop", 2)}><b data-count="100" data-pre="R$ " data-suf=" mi+">R$ 100 mi+</b><span>de lucro gerado</span></div>
+                <div className="stat" {...rv("pop", 0)}>
+                  <span className="stat-ico"><Building2 size={22} strokeWidth={2.2} aria-hidden="true" /></span>
+                  <b data-count="450" data-suf="+">450+</b>
+                  <span>empresas estruturadas na prática</span>
+                </div>
+                <div className="stat" {...rv("pop", 1)}>
+                  <span className="stat-ico"><MapPin size={22} strokeWidth={2.2} aria-hidden="true" /></span>
+                  <b data-count="10">10</b>
+                  <span>estados atendidos</span>
+                </div>
+                <div className="stat" {...rv("pop", 2)}>
+                  <span className="stat-ico"><TrendingUp size={22} strokeWidth={2.2} aria-hidden="true" /></span>
+                  <b data-count="100" data-pre="R$ " data-suf=" mi+">R$ 100 mi+</b>
+                  <span>de lucro gerado</span>
+                </div>
               </div>
             </div>
           </div>
