@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ManualdesobrevivenciaRouteImport } from './routes/manualdesobrevivencia'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as RpmRouteImport } from './routes/rpm'
 import { Route as ApiRpmProxyRouteImport } from './routes/api/rpm-proxy'
@@ -30,6 +31,11 @@ import { Route as ApiPublicSitemapXmlRouteImport } from './routes/api/public/sit
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ManualdesobrevivenciaRoute = ManualdesobrevivenciaRouteImport.update({
+  id: '/manualdesobrevivencia',
+  path: '/manualdesobrevivencia',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ObrigadoRoute = ObrigadoRouteImport.update({
@@ -116,6 +122,7 @@ const ApiPublicSitemapXmlRoute = ApiPublicSitemapXmlRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/manualdesobrevivencia': typeof ManualdesobrevivenciaRoute
   '/obrigado': typeof ObrigadoRoute
   '/rpm': typeof RpmRoute
   '/api/rpm-proxy': typeof ApiRpmProxyRoute
@@ -135,6 +142,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/manualdesobrevivencia': typeof ManualdesobrevivenciaRoute
   '/obrigado': typeof ObrigadoRoute
   '/rpm': typeof RpmRoute
   '/api/rpm-proxy': typeof ApiRpmProxyRoute
@@ -155,6 +163,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/manualdesobrevivencia': typeof ManualdesobrevivenciaRoute
   '/obrigado': typeof ObrigadoRoute
   '/rpm': typeof RpmRoute
   '/api/rpm-proxy': typeof ApiRpmProxyRoute
@@ -176,6 +185,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/manualdesobrevivencia'
     | '/obrigado'
     | '/rpm'
     | '/api/rpm-proxy'
@@ -195,6 +205,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/manualdesobrevivencia'
     | '/obrigado'
     | '/rpm'
     | '/api/rpm-proxy'
@@ -214,6 +225,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/manualdesobrevivencia'
     | '/obrigado'
     | '/rpm'
     | '/api/rpm-proxy'
@@ -234,6 +246,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ManualdesobrevivenciaRoute: typeof ManualdesobrevivenciaRoute
   ObrigadoRoute: typeof ObrigadoRoute
   RpmRoute: typeof RpmRoute
   ApiRpmProxyRoute: typeof ApiRpmProxyRoute
@@ -259,6 +272,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/manualdesobrevivencia': {
+      id: '/manualdesobrevivencia'
+      path: '/manualdesobrevivencia'
+      fullPath: '/manualdesobrevivencia'
+      preLoaderRoute: typeof ManualdesobrevivenciaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/obrigado': {
@@ -378,6 +398,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ManualdesobrevivenciaRoute: ManualdesobrevivenciaRoute,
   ObrigadoRoute: ObrigadoRoute,
   RpmRoute: RpmRoute,
   ApiRpmProxyRoute: ApiRpmProxyRoute,
