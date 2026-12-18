@@ -981,11 +981,7 @@
     display: none;
   }
 }
-@media (max-width: 900px) {
-  .mdsp .banner-wrap {
-    display: none;
-  }
-}
+
 
 .mdsp .hero h1 em {
   display: block;

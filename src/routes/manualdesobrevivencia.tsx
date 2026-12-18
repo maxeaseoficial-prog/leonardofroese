@@ -292,7 +292,6 @@ function ManualLanding() {
         <div className="wrap banner-wrap">
           <div className="banner" {...rv("pop", 0)}>
             <picture>
-              <source media="(max-width: 900px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
               <img
                 src="/images/manual/banner.webp"
                 alt="Manual de Sobrevivência 2027 para Empresários: o passo a passo para se preparar para a reforma tributária, por Leonardo Froese"
