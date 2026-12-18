@@ -2,8 +2,11 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
+  BarChart3,
+  BookOpen,
   Briefcase,
   Calculator,
+  Sparkles,
   Building2,
   CalendarDays,
   Check,
@@ -25,6 +28,9 @@ import "@/features/manual-2027/manual.css";
 
 // Troque pelo link de checkout quando estiver pronto.
 const CHECKOUT_URL = "#comprar";
+// Links separados: só o livro, ou livro mais a calculadora.
+const CHECKOUT_URL_BOOK = "#comprar-livro";
+const CHECKOUT_URL_BUNDLE = "#comprar-livro-calculadora";
 const BUTTON_LABEL = "Quero o meu";
 
 const pageTitle = "Manual de Sobrevivência 2027 para Empresários | Leonardo Froese";
@@ -123,11 +129,11 @@ function Countdown() {
   );
 }
 
-function BuyButton({ id }: { id: string }) {
+function BuyButton({ id, href = CHECKOUT_URL, label = BUTTON_LABEL }: { id: string; href?: string; label?: string }) {
   return (
     <span className="buy-wrap">
-      <a id={id} className="buy" href={CHECKOUT_URL} onClick={trackCheckout} rel="noopener">
-        {BUTTON_LABEL}
+      <a id={id} className="buy" href={href} onClick={trackCheckout} rel="noopener">
+        {label}
         <ArrowRight size={24} strokeWidth={2.6} aria-hidden="true" />
       </a>
     </span>
@@ -275,17 +281,25 @@ function ManualLanding() {
     // Botão fixo no celular: aparece depois do primeiro botão e some perto do último.
     const hero = root.querySelector("#buy-hero");
     const final = root.querySelector("#buy-final");
-    const visible = { hero: true, final: false };
-    const update = () => setShowSticky(!visible.hero && !visible.final);
+    const offers = ["#buy-book", "#buy-bundle"].map((q) => root.querySelector(q));
+    const offerSeen = new Set<string>();
+    const visible = { hero: true, final: false, offers: 0 };
+    const update = () => setShowSticky(!visible.hero && !visible.final && visible.offers === 0);
     const sticky = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.target === hero) visible.hero = entry.isIntersecting || entry.boundingClientRect.top > 0;
         if (entry.target === final) visible.final = entry.isIntersecting;
+        if (offers.includes(entry.target)) {
+          if (entry.isIntersecting) offerSeen.add(entry.target.id);
+          else offerSeen.delete(entry.target.id);
+          visible.offers = offerSeen.size;
+        }
       });
       update();
     });
     if (hero) sticky.observe(hero);
     if (final) sticky.observe(final);
+    offers.forEach((o) => o && sticky.observe(o));
 
     return () => {
       io?.disconnect();
@@ -455,6 +469,50 @@ function ManualLanding() {
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="sec calc" aria-labelledby="calc-title">
+          <div className="wrap">
+            <div className="calc-head">
+              <div className="calc-art" {...rv("pop", 0)} aria-hidden="true">
+                <span className="calc-glow" />
+                <span className="calc-icon"><Calculator size={84} strokeWidth={1.6} /></span>
+                <span className="chip c1"><TrendingDown size={20} strokeWidth={2.4} /></span>
+                <span className="chip c2"><BarChart3 size={20} strokeWidth={2.4} /></span>
+                <span className="chip c3"><Scale size={20} strokeWidth={2.4} /></span>
+              </div>
+              <div {...rv("up", 1)}>
+                <span className="kicker">Calculadora de preço</span>
+                <h2 id="calc-title">Descubra quanto a virada muda a margem de cada produto.</h2>
+                <p>
+                  É uma ferramenta online que faz a conta por você. Você escolhe o regime da empresa, o que vende e de
+                  quem compra, digita o preço e o custo, e ela mostra a margem de hoje, a margem em 2027 e o preço
+                  para manter o lucro.
+                </p>
+                <ul className="calc-list">
+                  <li><Check size={18} strokeWidth={3} aria-hidden="true" /> Funciona para Simples, Presumido e Real</li>
+                  <li><Check size={18} strokeWidth={3} aria-hidden="true" /> Compara hoje e 2027, linha por linha</li>
+                  <li><Check size={18} strokeWidth={3} aria-hidden="true" /> Tem passo a passo dentro da ferramenta</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="offers">
+              <div className="offer" {...rv("up", 0)}>
+                <span className="offer-ico"><BookOpen size={26} strokeWidth={2.2} aria-hidden="true" /></span>
+                <h3>Só o livro</h3>
+                <p>O guia completo em PDF, com o passo a passo, o calendário e o checklist.</p>
+                <BuyButton id="buy-book" href={CHECKOUT_URL_BOOK} label="Quero só o livro" />
+              </div>
+              <div className="offer best" {...rv("up", 1)}>
+                <span className="offer-badge"><Sparkles size={15} strokeWidth={2.6} aria-hidden="true" /> Mais completo</span>
+                <span className="offer-ico"><Calculator size={26} strokeWidth={2.2} aria-hidden="true" /></span>
+                <h3>Livro + calculadora</h3>
+                <p>O guia em PDF e a calculadora para aplicar a teoria nos seus produtos.</p>
+                <BuyButton id="buy-bundle" href={CHECKOUT_URL_BUNDLE} label="Quero o livro e a calculadora" />
+              </div>
             </div>
           </div>
         </section>
