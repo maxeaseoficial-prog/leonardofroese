@@ -40,6 +40,29 @@ th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10
 .more a{font-weight:700;font-size:16px;box-shadow:0 12px 24px -12px rgba(47,125,79,.9);transition:transform .2s}
 .more a:hover{transform:translateY(-2px)}
 .more b{font-weight:700}
+
+/* Tour guiado */
+#tour-block{position:fixed;inset:0;z-index:998;display:none}
+#tour-hi{position:fixed;z-index:997;display:none;border-radius:14px;box-shadow:0 0 0 9999px rgba(30,27,22,.72),0 0 0 3px var(--gold2);pointer-events:none;transition:top .35s,left .35s,width .35s,height .35s}
+#tour-card{position:fixed;z-index:999;display:none;width:min(320px,calc(100vw - 24px));background:#fbf6ec;color:var(--ink);border-radius:16px;padding:16px 16px 14px;box-shadow:0 20px 50px -12px rgba(0,0,0,.6)}
+#tour-card .st{font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+#tour-card b.tt{display:block;font-family:"Sora",sans-serif;font-size:17px;margin:4px 0 4px;letter-spacing:-.02em}
+#tour-card p{margin:0 0 12px;font-size:14.5px;line-height:1.45}
+#tour-card .ok{display:inline-flex;align-items:center;min-height:42px;padding:0 22px;border:0;border-radius:999px;background:#2f7d4f;color:#fff;font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+#tour-card .skip{margin-left:10px;background:none;border:0;color:var(--mute);font:600 13px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:underline}
+#tour-arrow{position:absolute;width:44px;height:44px;color:#fbf6ec;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+#tour-card .dots{display:flex;gap:4px;margin-top:10px}
+#tour-card .dots i{height:4px;flex:1;border-radius:9px;background:rgba(183,165,139,.5)}
+#tour-card .dots i.on{background:var(--green)}
+.tour-lock{opacity:.3;filter:blur(2px);pointer-events:none;transition:opacity .5s,filter .5s}
+#tour-welcome{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(30,27,22,.78)}
+#tour-welcome .box{max-width:440px;text-align:center;background:#fbf6ec;border-radius:22px;padding:30px 26px 24px;box-shadow:0 30px 70px -20px rgba(0,0,0,.7)}
+#tour-welcome .k{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--gold)}
+#tour-welcome h2{font-size:26px;margin:8px 0 10px}
+#tour-welcome p{margin:0 0 20px;color:var(--mute);font-size:15.5px}
+#tour-welcome .go{min-height:50px;padding:0 34px;border:0;border-radius:999px;background:#2f7d4f;color:#fff;font:700 17px "Sora",sans-serif;cursor:pointer;box-shadow:0 12px 24px -12px rgba(47,125,79,.9)}
+#tour-welcome .skip{display:block;margin:12px auto 0;background:none;border:0;color:var(--mute);font:600 13.5px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:underline}
+.help-btn{background:rgba(255,255,255,.1);border:1px solid rgba(198,164,92,.6);color:#E9DEC9;border-radius:999px;padding:8px 14px;font:600 13px "Plus Jakarta Sans",sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -51,7 +74,7 @@ header h1{font-size:clamp(28px,4.4vw,44px);font-weight:800}
 header h1 span{color:var(--gold2)}
 header p{margin:6px 0 0;max-width:620px;color:#d9ccb3;font-size:15.5px}
 </style>
-<header><div class="wrap"><div><div class="k">MANUAL DE SOBREVIVÊNCIA 2027</div><h1>Simulador de preço <span>2027</span></h1><p>Um produto por vez. Escolha as opções, arraste os valores e veja quanto sobra de margem hoje e com a CBS e o IBS em 2027.</p></div><div class="small" style="color:#bfb194">por Leonardo Froese</div></div></header>
+<header><div class="wrap"><div><div class="k">MANUAL DE SOBREVIVÊNCIA 2027</div><h1>Simulador de preço <span>2027</span></h1><p>Um produto por vez. Escolha as opções, arraste os valores e veja quanto sobra de margem hoje e com a CBS e o IBS em 2027.</p></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><button class="help-btn" id="tour-again" type="button">Ver o passo a passo</button><div class="small" style="color:#bfb194">por Leonardo Froese</div></div></div></header>
 
 <style>
 main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding-top:22px;padding-bottom:30px}
@@ -272,6 +295,77 @@ function money(id,k){
 }
 segs();money('p','p');money('c','c');rules();
 }
+</script>
+
+<div id="tour-welcome" role="dialog" aria-modal="true" aria-labelledby="tw-t"><div class="box"><div class="k">MANUAL DE SOBREVIVÊNCIA 2027</div><h2 id="tw-t">Bem-vindo ao simulador de preço</h2><p>Em menos de um minuto eu mostro onde mexer e como ler o resultado. Você descobre quanto a virada de 2027 muda a margem de cada produto.</p><button class="go" id="tw-go" type="button">Começar</button><button class="skip" id="tw-skip" type="button">Já sei usar, pular</button></div></div>
+<div id="tour-block"></div><div id="tour-hi"></div>
+<div id="tour-card" role="dialog" aria-live="polite"><svg id="tour-arrow" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4 L40 30 H28 V40 H16 V30 H4 Z" fill="currentColor"/></svg><div class="st" id="tc-st"></div><b class="tt" id="tc-t"></b><p id="tc-p"></p><div><button class="ok" id="tc-ok" type="button">OK</button><button class="skip" id="tc-skip" type="button">Pular</button></div><div class="dots" id="tc-dots"></div></div>
+<script>
+(()=>{
+const $=i=>document.getElementById(i);
+const KEY='sim27_tour_v1';
+const steps=[
+ {sel:'#g-reg',grp:true,t:'Regime da empresa',p:'Comece aqui. Escolha como a sua empresa paga imposto: Simples, Presumido ou Real.'},
+ {sel:'#g-atv',grp:true,t:'O que você vende',p:'Revenda, fabricação ou serviço. Cada um tem uma conta diferente.'},
+ {sel:'#g-cls',grp:true,t:'Regra do produto',p:'Alguns itens pagam menos CBS e IBS. Se não souber, deixe em regra geral.'},
+ {sel:'#g-for',grp:true,t:'De quem você compra',p:'Define quanto crédito de imposto você aproveita nas compras.'},
+ {sel:'#p',grp:true,t:'Preço de venda',p:'Digite ou arraste o preço que você cobra hoje, já com os impostos.'},
+ {sel:'#c',grp:true,t:'Custo de compra',p:'Quanto você paga ao fornecedor por este produto.'},
+ {sel:'details',t:'Alíquotas',p:'Já vêm preenchidas com valores de exemplo. Ajuste com os números do seu contador.'},
+ {sel:'.cards',res:true,t:'A margem hoje e em 2027',p:'Veja quanto sobra por unidade hoje, em 2027 com o mesmo preço, e o preço para manter a margem.'},
+ {sel:'.verdict',res:true,t:'O resumo',p:'Em uma frase: você perde, ganha ou fica igual, e quanto de crédito o seu cliente pode tomar.'},
+ {sel:'#o-bars',res:true,t:'Para onde o imposto foi',p:'Compare imposto, crédito e margem, hoje e em 2027. Pronto, é só testar outros produtos!'}
+];
+const lockables=()=>steps.map(st=>{const el=document.querySelector(st.sel);return st.grp&&el?el.closest('.grp')||el:(st.sel==='#o-bars'?document.querySelector('#o-bars').closest('.cmp'):el)});
+let i=-1,locks=[];
+const hi=$('tour-hi'),card=$('tour-card'),blk=$('tour-block'),arrow=$('tour-arrow');
+function done(){try{localStorage.setItem(KEY,'1')}catch(e){}}
+function end(){hi.style.display=card.style.display=blk.style.display='none';locks.forEach(e=>e&&e.classList.remove('tour-lock'));i=-1;done();window.scrollTo({top:0,behavior:'smooth'})}
+function place(){
+ if(i<0)return;const st=steps[i];let el=document.querySelector(st.sel);if(!el)return;
+ const tgt=lockables()[i]||el;const r=tgt.getBoundingClientRect();const pad=6;
+ hi.style.display=card.style.display=blk.style.display='block';
+ hi.style.left=r.left-pad+'px';hi.style.top=r.top-pad+'px';hi.style.width=r.width+pad*2+'px';hi.style.height=r.height+pad*2+'px';
+ const cw=card.offsetWidth,ch=card.offsetHeight,vw=innerWidth,vh=innerHeight;
+ const below=vh-r.bottom-pad;const above=r.top-pad;
+ let top,dir;
+ if(below>=ch+64||below>=above){top=Math.min(r.bottom+pad+52,vh-ch-8);dir='up'}else{top=Math.max(r.top-pad-52-ch,8);dir='down'}
+ if(r.height>vh*0.6){top=Math.max(8,vh-ch-12);dir='none'}
+ let left=Math.min(Math.max(r.left+r.width/2-cw/2,12),vw-cw-12);
+ card.style.top=top+'px';card.style.left=left+'px';
+ if(dir==='none'){arrow.style.display='none'}else{
+  arrow.style.display='block';
+  const ax=Math.min(Math.max(r.left+r.width/2-left-22,10),cw-54);
+  arrow.style.left=ax+'px';
+  if(dir==='up'){arrow.style.top='-46px';arrow.style.transform='none'}else{arrow.style.top=ch+2+'px';arrow.style.transform='rotate(180deg)'}
+ }
+}
+function show(n){
+ i=n;const st=steps[i];
+ const L=lockables();locks=L;
+ L.forEach((e,j)=>{if(e)e.classList.toggle('tour-lock',j>i)});
+ $('tc-st').textContent='Passo '+(i+1)+' de '+steps.length;
+ $('tc-t').textContent=st.t;$('tc-p').textContent=st.p;
+ $('tc-ok').textContent=i===steps.length-1?'Concluir':'OK';
+ $('tc-dots').innerHTML=steps.map((_,j)=>'<i class="'+(j<=i?'on':'')+'"></i>').join('');
+ const el=L[i];
+ el.scrollIntoView({behavior:'smooth',block:el.getBoundingClientRect().height>innerHeight*.6?'start':'center'});
+ hi.style.display=card.style.display=blk.style.display='block';
+ place();setTimeout(place,350);setTimeout(place,700);
+ $('tc-ok').focus({preventScroll:true});
+}
+function start(){$('tour-welcome').style.display='none';show(0)}
+function welcome(){$('tour-welcome').style.display='flex';$('tw-go').focus()}
+$('tw-go').onclick=start;
+$('tw-skip').onclick=()=>{$('tour-welcome').style.display='none';done()};
+$('tc-ok').onclick=()=>{i<steps.length-1?show(i+1):end()};
+$('tc-skip').onclick=end;
+$('tour-again').onclick=()=>welcome();
+addEventListener('resize',place);addEventListener('scroll',place,{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(i>=0)end();else if($('tour-welcome').style.display==='flex'){$('tour-welcome').style.display='none';done()}}});
+let seen=false;try{seen=localStorage.getItem(KEY)==='1'}catch(e){}
+if(!seen)welcome();
+})();
 </script>
 </body>
 </html>
