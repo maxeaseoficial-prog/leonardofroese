@@ -503,14 +503,14 @@ function ManualLanding() {
 
             <div className="offers">
               <div className="offer" {...rv("up", 0)}>
-                <img className="offer-img" src="/images/manual/oferta-livro.webp" alt="Livro Manual de Sobrevivência 2027 para Empresários" width={520} height={564} loading="lazy" decoding="async" />
+                <img className="offer-img" src="/images/manual/oferta-livro.webp" alt="Livro Manual de Sobrevivência 2027 para Empresários" width={520} height={654} loading="lazy" decoding="async" />
                 <h3>Só o livro</h3>
                 <p>O guia completo em PDF, com o passo a passo, o calendário e o checklist.</p>
                 <BuyButton id="buy-book" href={CHECKOUT_URL_BOOK} label="Quero só o livro" />
               </div>
               <div className="offer best" {...rv("up", 1)}>
                 <span className="offer-badge"><Sparkles size={15} strokeWidth={2.6} aria-hidden="true" /> Mais completo</span>
-                <img className="offer-img" src="/images/manual/oferta-livro-calculadora.webp" alt="Livro Manual de Sobrevivência 2027 com a calculadora Simulador de preço" width={620} height={690} loading="lazy" decoding="async" />
+                <img className="offer-img" src="/images/manual/oferta-livro-calculadora.webp" alt="Livro Manual de Sobrevivência 2027 com a calculadora Simulador de preço" width={680} height={587} loading="lazy" decoding="async" />
                 <h3>Livro + calculadora</h3>
                 <p>O guia em PDF e o sistema da calculadora para aplicar a teoria nos seus produtos.</p>
                 <BuyButton id="buy-bundle" href={CHECKOUT_URL_BUNDLE} label="Quero o livro e a calculadora" />
