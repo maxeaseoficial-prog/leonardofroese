@@ -7,6 +7,7 @@ export const Route = createFileRoute('/api/public/sitemap/xml')({
         const baseUrl = 'https://leonardofroese.lovable.app';
         const pages = [
           '',
+          '/manualdesobrevivencia',
           // Add other public routes here as they are created
         ];
 

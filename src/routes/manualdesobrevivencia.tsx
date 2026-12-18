@@ -33,6 +33,23 @@ const pageDescription =
 
 export const Route = createFileRoute("/manualdesobrevivencia")({
   head: () => ({
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Book",
+          name: "Manual de Sobrevivência 2027 para Empresários",
+          author: { "@type": "Person", name: "Leonardo Froese" },
+          inLanguage: "pt-BR",
+          bookFormat: "https://schema.org/EBook",
+          about: "Reforma tributária brasileira de 2027: CBS, IBS, IPI e Imposto Seletivo, com passo a passo para empresários",
+          description:
+            "Guia em PDF, só com o que já está aprovado em lei, sobre o que muda na nota, no preço e no caixa a partir de janeiro de 2027.",
+          url: "https://www.leonardofroese.com.br/manualdesobrevivencia",
+        }),
+      },
+    ],
     meta: [
       { title: pageTitle },
       { name: "description", content: pageDescription },
