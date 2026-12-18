@@ -982,21 +982,25 @@
   display: block;
 }
 
-/* Livro da seção "O que vem dentro" maior */
+/* Livro da seção "O que vem dentro" maior, sem passar por cima dos cards */
 .mdsp .inside {
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 24px;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+}
+.mdsp .inside .items {
+  position: relative;
+  z-index: 2;
 }
 .mdsp .inside .shot {
   position: sticky;
   top: 90px;
   align-self: start;
+  z-index: 1;
 }
 .mdsp .inside .shot img {
-  width: 138%;
+  width: 108%;
   max-width: none;
-  margin-left: -22%;
-  transform-origin: center;
+  margin-left: -8%;
 }
 @media (max-width: 900px) {
   .mdsp .inside {
@@ -1017,4 +1021,15 @@
 }
 .mdsp .sticky-cta .buy {
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Respiro entre o botão e a nota */
+.mdsp .final .buy-note {
+  margin: 26px auto 0;
+}
+.mdsp .final .buy {
+  margin-bottom: 0;
+}
+.mdsp .hero .buy-note {
+  margin-top: 22px;
 }
