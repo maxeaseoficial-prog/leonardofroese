@@ -420,6 +420,12 @@ function ManualLanding() {
               <p>Ilustração do sentido da mudança, sem valores.</p>
               <PhaseChart />
             </div>
+
+            <div className="mid-cta" {...rv("pop", 0)}>
+              <p>Chegue a janeiro sabendo o que fazer, passo a passo.</p>
+              <BuyButton id="buy-mid" />
+              <span className="buy-note"><Check size={18} strokeWidth={3} aria-hidden="true" /> Guia em PDF</span>
+            </div>
           </div>
         </section>
 

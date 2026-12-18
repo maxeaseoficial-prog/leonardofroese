@@ -1366,3 +1366,24 @@
   -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
 }
+
+.mdsp .mid-cta {
+  margin-top: 56px;
+  padding: 34px 20px 30px;
+  text-align: center;
+  border-radius: 20px;
+  background: rgba(198, 164, 92, 0.14);
+  border: 1px dashed rgba(167, 122, 50, 0.55);
+}
+.mdsp .mid-cta p {
+  margin: 0 0 22px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(21px, 3vw, 28px);
+  line-height: 1.25;
+  color: var(--ink);
+}
+.mdsp .mid-cta .buy-note {
+  justify-content: center;
+  margin-top: 22px;
+}
