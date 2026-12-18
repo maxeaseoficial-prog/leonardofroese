@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ManualdesobrevivenciaRouteImport } from './routes/manualdesobrevivencia'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as RpmRouteImport } from './routes/rpm'
+import { Route as SimuladorDePrecoRouteImport } from './routes/simulador-de-preco'
+import { Route as SimuladorDePreChar231oRouteImport } from './routes/simulador-de-preço'
 import { Route as ApiRpmProxyRouteImport } from './routes/api/rpm-proxy'
 import { Route as LiveSemanalRouteImport } from './routes/live/semanal'
 import { Route as Lucro2xObrigadoRouteImport } from './routes/lucro2x/obrigado'
@@ -46,6 +48,16 @@ const ObrigadoRoute = ObrigadoRouteImport.update({
 const RpmRoute = RpmRouteImport.update({
   id: '/rpm',
   path: '/rpm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SimuladorDePrecoRoute = SimuladorDePrecoRouteImport.update({
+  id: '/simulador-de-preco',
+  path: '/simulador-de-preco',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SimuladorDePreChar231oRoute = SimuladorDePreChar231oRouteImport.update({
+  id: '/simulador-de-preço',
+  path: '/simulador-de-preço',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiRpmProxyRoute = ApiRpmProxyRouteImport.update({
@@ -125,6 +137,8 @@ export interface FileRoutesByFullPath {
   '/manualdesobrevivencia': typeof ManualdesobrevivenciaRoute
   '/obrigado': typeof ObrigadoRoute
   '/rpm': typeof RpmRoute
+  '/simulador-de-preco': typeof SimuladorDePrecoRoute
+  '/simulador-de-preço': typeof SimuladorDePreChar231oRoute
   '/api/rpm-proxy': typeof ApiRpmProxyRoute
   '/live/semanal': typeof LiveSemanalRoute
   '/lucro2x/obrigado': typeof Lucro2xObrigadoRoute
@@ -145,6 +159,8 @@ export interface FileRoutesByTo {
   '/manualdesobrevivencia': typeof ManualdesobrevivenciaRoute
   '/obrigado': typeof ObrigadoRoute
   '/rpm': typeof RpmRoute
+  '/simulador-de-preco': typeof SimuladorDePrecoRoute
+  '/simulador-de-preço': typeof SimuladorDePreChar231oRoute
   '/api/rpm-proxy': typeof ApiRpmProxyRoute
   '/live/semanal': typeof LiveSemanalRoute
   '/lucro2x/obrigado': typeof Lucro2xObrigadoRoute
@@ -166,6 +182,8 @@ export interface FileRoutesById {
   '/manualdesobrevivencia': typeof ManualdesobrevivenciaRoute
   '/obrigado': typeof ObrigadoRoute
   '/rpm': typeof RpmRoute
+  '/simulador-de-preco': typeof SimuladorDePrecoRoute
+  '/simulador-de-preço': typeof SimuladorDePreChar231oRoute
   '/api/rpm-proxy': typeof ApiRpmProxyRoute
   '/live/semanal': typeof LiveSemanalRoute
   '/lucro2x/obrigado': typeof Lucro2xObrigadoRoute
@@ -188,6 +206,8 @@ export interface FileRouteTypes {
     | '/manualdesobrevivencia'
     | '/obrigado'
     | '/rpm'
+    | '/simulador-de-preco'
+    | '/simulador-de-preço'
     | '/api/rpm-proxy'
     | '/live/semanal'
     | '/lucro2x/obrigado'
@@ -208,6 +228,8 @@ export interface FileRouteTypes {
     | '/manualdesobrevivencia'
     | '/obrigado'
     | '/rpm'
+    | '/simulador-de-preco'
+    | '/simulador-de-preço'
     | '/api/rpm-proxy'
     | '/live/semanal'
     | '/lucro2x/obrigado'
@@ -228,6 +250,8 @@ export interface FileRouteTypes {
     | '/manualdesobrevivencia'
     | '/obrigado'
     | '/rpm'
+    | '/simulador-de-preco'
+    | '/simulador-de-preço'
     | '/api/rpm-proxy'
     | '/live/semanal'
     | '/lucro2x/obrigado'
@@ -249,6 +273,8 @@ export interface RootRouteChildren {
   ManualdesobrevivenciaRoute: typeof ManualdesobrevivenciaRoute
   ObrigadoRoute: typeof ObrigadoRoute
   RpmRoute: typeof RpmRoute
+  SimuladorDePrecoRoute: typeof SimuladorDePrecoRoute
+  SimuladorDePreChar231oRoute: typeof SimuladorDePreChar231oRoute
   ApiRpmProxyRoute: typeof ApiRpmProxyRoute
   LiveSemanalRoute: typeof LiveSemanalRoute
   Lucro2xObrigadoRoute: typeof Lucro2xObrigadoRoute
@@ -293,6 +319,20 @@ declare module '@tanstack/react-router' {
       path: '/rpm'
       fullPath: '/rpm'
       preLoaderRoute: typeof RpmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/simulador-de-preco': {
+      id: '/simulador-de-preco'
+      path: '/simulador-de-preco'
+      fullPath: '/simulador-de-preco'
+      preLoaderRoute: typeof SimuladorDePrecoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/simulador-de-preço': {
+      id: '/simulador-de-preço'
+      path: '/simulador-de-preço'
+      fullPath: '/simulador-de-preço'
+      preLoaderRoute: typeof SimuladorDePreChar231oRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/rpm-proxy': {
@@ -401,6 +441,8 @@ const rootRouteChildren: RootRouteChildren = {
   ManualdesobrevivenciaRoute: ManualdesobrevivenciaRoute,
   ObrigadoRoute: ObrigadoRoute,
   RpmRoute: RpmRoute,
+  SimuladorDePrecoRoute: SimuladorDePrecoRoute,
+  SimuladorDePreChar231oRoute: SimuladorDePreChar231oRoute,
   ApiRpmProxyRoute: ApiRpmProxyRoute,
   LiveSemanalRoute: LiveSemanalRoute,
   Lucro2xObrigadoRoute: Lucro2xObrigadoRoute,
