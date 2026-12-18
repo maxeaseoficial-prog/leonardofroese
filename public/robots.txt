@@ -5,4 +5,4 @@ Disallow: /auth
 Disallow: /private
 Disallow: /api/private
 
-Sitemap: https://leonardofroese.lovable.app/sitemap.xml
+Sitemap: https://www.leonardofroese.com.br/sitemap.xml

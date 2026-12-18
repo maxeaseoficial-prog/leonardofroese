@@ -4,7 +4,7 @@ export const Route = createFileRoute('/api/public/sitemap/xml')({
   server: {
     handlers: {
       GET: async () => {
-        const baseUrl = 'https://leonardofroese.lovable.app';
+        const baseUrl = 'https://www.leonardofroese.com.br';
         const pages = [
           '',
           '/manualdesobrevivencia',
