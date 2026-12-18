@@ -47,7 +47,7 @@ export const Route = createFileRoute("/manualdesobrevivencia")({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;800&family=Inter:wght@200;300;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap",
       },
     ],
   }),
@@ -76,29 +76,33 @@ function Countdown() {
   }, []);
   const t = left === null ? null : Math.floor(left / 1000);
   const parts = [
-    { v: t === null ? null : Math.floor(t / 86400), l: "dias" },
-    { v: t === null ? null : Math.floor((t % 86400) / 3600), l: "horas" },
-    { v: t === null ? null : Math.floor((t % 3600) / 60), l: "min" },
-    { v: t === null ? null : t % 60, l: "seg" },
+    { v: t === null ? null : Math.floor(t / 86400), l: "Dias" },
+    { v: t === null ? null : Math.floor((t % 86400) / 3600), l: "Horas" },
+    { v: t === null ? null : Math.floor((t % 3600) / 60), l: "Min" },
+    { v: t === null ? null : t % 60, l: "Seg" },
   ];
   return (
-    <div className="countdown" role="timer" aria-label="Tempo até a virada para 2027, horário de Brasília">
-      <div className="cd-inner">
-        <span className="cd-title">
-          <Clock size={20} strokeWidth={2.6} aria-hidden="true" />
-          Cronômetro da taxação
-        </span>
-        <span className="cd-units">
-          {parts.map((p) => (
-            <span className="cd-unit" key={p.l}>
-              <b>{p.v === null ? "--" : String(p.v).padStart(2, "0")}</b>
-              <small>{p.l}</small>
-            </span>
-          ))}
-        </span>
-        <span className="cd-note">até a virada para 2027</span>
+    <section className="countdown" role="timer" aria-label="Tempo até a virada para 2027, horário de Brasília">
+      <div className="wrap">
+        <div className="cd-card" {...rv("pop", 0)}>
+          <div className="cd-grid" aria-hidden="true" />
+          <span className="cd-title">
+            <Clock size={22} strokeWidth={2.4} aria-hidden="true" />
+            Cronômetro da taxação
+          </span>
+          <p className="cd-sub">Tempo até a virada para 2027, horário de Brasília</p>
+          <div className="cd-units">
+            {parts.map((p, i) => (
+              <div className="cd-unit" key={p.l}>
+                <b>{p.v === null ? "--" : String(p.v).padStart(2, "0")}</b>
+                <small>{p.l}</small>
+                {i < parts.length - 1 && <i aria-hidden="true">:</i>}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -274,7 +278,6 @@ function ManualLanding() {
 
   return (
     <div className="mdsp" ref={rootRef}>
-      <Countdown />
       <header className="top">
         <div className="wrap">
           <div className="brand">
@@ -301,6 +304,7 @@ function ManualLanding() {
             </picture>
           </div>
         </div>
+        <Countdown />
         <section className="hero" aria-labelledby="hero-title">
           <div className="wrap">
             <div>
