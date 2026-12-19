@@ -423,16 +423,23 @@ function ManualLanding() {
               ))}
             </ol>
 
-            <div className="phase" {...rv("chart", 0)}>
-              <h3>A troca de ICMS e ISS pelo IBS é gradual</h3>
-              <p>Ilustração do sentido da mudança, sem valores.</p>
-              <PhaseChart />
-            </div>
+          </div>
+        </section>
 
-            <div className="mid-cta" {...rv("pop", 0)}>
-              <p>Chegue a janeiro sabendo o que fazer, passo a passo.</p>
-              <BuyButton id="buy-mid" />
-              <span className="buy-note"><Check size={18} strokeWidth={3} aria-hidden="true" /> Guia em PDF</span>
+        <section className="sec map-b" aria-labelledby="phase-title">
+          <div className="wrap map-b-grid">
+            <div className="map-b-text">
+              <span className="kicker">Como a troca acontece</span>
+              <h2 id="phase-title">A troca de ICMS e ISS pelo IBS é gradual.</h2>
+              <p className="intro">Ilustração do sentido da mudança, sem valores. Cada ano pesa um pouco menos de um e um pouco mais do outro.</p>
+              <div className="mid-cta" {...rv("pop", 0)}>
+                <p>Chegue a janeiro sabendo o que fazer, passo a passo.</p>
+                <BuyButton id="buy-mid" />
+                <span className="buy-note"><Check size={18} strokeWidth={3} aria-hidden="true" /> Guia em PDF</span>
+              </div>
+            </div>
+            <div className="phase" {...rv("chart", 0)}>
+              <PhaseChart />
             </div>
           </div>
         </section>
@@ -497,6 +504,13 @@ function ManualLanding() {
               </div>
             </div>
 
+          </div>
+        </section>
+
+        <section className="sec offers-sec" aria-labelledby="offers-title">
+          <div className="wrap">
+            <span className="kicker">Escolha como levar</span>
+            <h2 id="offers-title">Só o livro, ou o livro com a calculadora.</h2>
             <div className="offers">
               <div className="offer" {...rv("up", 0)}>
                 <img className="offer-img" src="/images/manual/oferta-livro.webp" alt="Livro Manual de Sobrevivência 2027 para Empresários" width={520} height={650} loading="lazy" decoding="async" />
