@@ -99,10 +99,13 @@ input[type=range]{width:100%;accent-color:var(--green);height:30px}
 details{border-top:1px solid var(--line);margin:6px 0 10px;padding-top:8px}
 summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
 </style>
-<main><div class="wrap">
+<main>
+<nav class="stepbar" aria-label="Passos"><button data-go="1" type="button"><i>1</i> Empresa</button><button data-go="2" type="button"><i>2</i> Valores</button><button data-go="3" type="button"><i>3</i> Resultado</button></nav>
+<div class="wrap">
 <section class="panel" aria-label="Dados do produto">
 <h2>O seu produto</h2>
 
+<div class="pgrp" data-pg="1">
 <div class="grp"><span class="lab">Regime da sua empresa</span>
 <div class="seg" id="g-reg" data-k="reg">
 <button data-v="st">Simples tradicional</button><button data-v="sh">Simples Híbrido</button><button data-v="lp">Lucro Presumido</button><button data-v="lr">Lucro Real</button></div>
@@ -121,18 +124,21 @@ summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:
 <div class="seg" id="g-for" data-k="for">
 <button data-v="reg">Empresa do Presumido, Real ou Híbrido</button><button data-v="sim">Empresa do Simples tradicional</button><button data-v="sem">Pessoa física ou sem nota</button></div>
 <div class="auto" id="auto-for"></div></div>
+</div>
+<div class="pgrp" data-pg="2">
 
 <div class="grp"><label class="lab" for="p">Preço de venda hoje (com impostos)</label>
 <div class="row"><input type="range" id="p-r" min="10" max="5000" step="10" aria-label="Preço de venda"><div class="num"><span>R$</span><input id="p" inputmode="decimal"></div></div></div>
 
 <div class="grp"><label class="lab" for="c">Custo de compra do produto (valor pago ao fornecedor)</label>
-<div class="row"><input type="range" id="c-r" min="0" max="5000" step="10" aria-label="Custo de compra"><div class="num"><span>R$</span><input id="c" inputmode="decimal"></div></div>
-<div class="hint">Para serviço, coloque só o que você compra de terceiros para entregar o serviço (material, software, serviço contratado). Salário não entra aqui, porque não gera crédito.</div></div>
+<div class="row"><input type="range" id="c-r" min="0" max="5000" step="10" aria-label="Custo de compra"><div class="num"><span>R$</span><input id="c" inputmode="decimal"></div></div></div>
+<div class="hint chint">Para serviço, coloque só o que você compra de terceiros para entregar o serviço (material, software, serviço contratado). Salário não entra aqui, porque não gera crédito.</div>
 
-<details open><summary>Alíquotas (já vêm preenchidas, ajuste se precisar)</summary>
+<details><summary>Alíquotas (já vêm preenchidas, ajuste se precisar)</summary>
 <div id="adv"></div>
 </details>
 <p class="small">Valores iniciais de exemplo. Confira as alíquotas da sua empresa com o seu contador.</p>
+</div>
 </section>
 
 <style>
@@ -170,7 +176,14 @@ tr.tot td{font-weight:700;border-bottom:2px solid var(--ink)}
 .more b{font-family:"Sora",sans-serif;font-size:19px}
 .more a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#2f7d4f;color:#fff;font-family:"Sora",sans-serif;font-weight:700;font-size:18px;text-decoration:none}
 </style>
-<section class="res" aria-live="polite">
+<section class="res" aria-live="polite" data-pg="3" data-tab="sum">
+<div class="tabs" role="tablist" aria-label="Partes do resultado">
+<button class="tab" role="tab" data-t="sum" aria-selected="true">Resumo</button>
+<button class="tab" role="tab" data-t="tab" aria-selected="false">A conta linha por linha</button>
+<button class="tab" role="tab" data-t="how" aria-selected="false">Como calcula</button>
+</div>
+<div class="panes">
+<div class="pane" data-t="sum">
 <div class="cards">
 <div class="card"><div class="t">MARGEM BRUTA HOJE</div><div class="v" id="o-m0"></div><div class="s" id="o-m0p"></div></div>
 <div class="card"><div class="t">EM 2027, MESMO PREÇO</div><div class="v" id="o-m1"></div><div class="s" id="o-m1p"></div></div>
@@ -178,7 +191,11 @@ tr.tot td{font-weight:700;border-bottom:2px solid var(--ink)}
 </div>
 <div class="verdict" id="o-txt"></div>
 <div class="cmp"><h3>Para onde o imposto foi</h3><div id="o-bars"></div></div>
+</div>
+<div class="pane" data-t="tab">
 <div class="cmp"><h3>A conta, linha por linha</h3><div class="scroll"><table id="o-tab"></table></div></div>
+</div>
+<div class="pane" data-t="how">
 <div class="cmp"><h3>Como o simulador calcula</h3><ul class="notes">
 <li>Compara o mesmo produto, com o mesmo preço cobrado do cliente e o mesmo custo, hoje e em 2027.</li>
 <li>2027: a CBS (10,4%) e o IBS (0,1%) entram no lugar do PIS e da Cofins e são calculados “por fora”, sem incluir o ICMS ou o ISS na base. O ICMS e o ISS continuam iguais até 2028. O IPI vai a zero, salvo exceções da Zona Franca de Manaus.</li>
@@ -188,9 +205,12 @@ tr.tot td{font-weight:700;border-bottom:2px solid var(--ink)}
 <li>Em 2027, o crédito pode depender de o imposto da compra ter sido pago (LC 214/2025, arts. 47 e 48). O simulador considera o crédito liberado.</li>
 <li>É uma simulação simplificada para decisão de preço. Não substitui o cálculo do seu contador.</li>
 </ul></div>
+</div>
+</div>
 </section>
 </div></main>
 
+<div class="navbar"><button id="nv-back" type="button">Voltar</button><button id="nv-next" type="button">Próximo</button></div>
 <style>footer{border-top:3px solid var(--gold);background:var(--ink);color:#bfb194;font-size:13.5px}footer .wrap{padding:14px 18px}</style>
 <footer><div class="wrap">Manual de Sobrevivência 2027 · Leonardo Froese · Regras em vigor em 17/12/2026: LC 214/2025, Resolução do Senado 61/2026 e EC 132/2023.</div></footer>
 
@@ -300,21 +320,153 @@ segs();money('p','p');money('c','c');rules();
 <div id="tour-welcome" role="dialog" aria-modal="true" aria-labelledby="tw-t"><div class="box"><div class="k">MANUAL DE SOBREVIVÊNCIA 2027</div><h2 id="tw-t">Bem-vindo ao simulador de preço</h2><p>Em menos de um minuto eu mostro onde mexer e como ler o resultado. Você descobre quanto a virada de 2027 muda a margem de cada produto.</p><button class="go" id="tw-go" type="button">Começar</button><button class="skip" id="tw-skip" type="button">Já sei usar, pular</button></div></div>
 <div id="tour-block"></div><div id="tour-hi"></div>
 <div id="tour-card" role="dialog" aria-live="polite"><svg id="tour-arrow" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4 L40 30 H28 V40 H16 V30 H4 Z" fill="currentColor"/></svg><div class="st" id="tc-st"></div><b class="tt" id="tc-t"></b><p id="tc-p"></p><div><button class="ok" id="tc-ok" type="button">OK</button><button class="skip" id="tc-skip" type="button">Pular</button></div><div class="dots" id="tc-dots"></div></div>
+<style>
+/* ===== Tela única: opções à esquerda, resultado à direita ===== */
+.stepbar,.navbar{display:none}
+.tabs{display:flex;gap:6px;flex:none}
+.tab{flex:1 1 auto;min-height:38px;padding:0 12px;border:1px solid var(--line);background:#f6efe2;color:var(--ink);border-radius:12px;font:600 13.5px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#E9DEC9}
+.tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pane{display:none;flex-direction:column;gap:10px}
+.res[data-tab=sum] .pane[data-t=sum],.res[data-tab=tab] .pane[data-t=tab],.res[data-tab=how] .pane[data-t=how]{display:flex}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(min-width:900px){
+ html,body{height:100%;overflow:hidden}
+ body{display:flex;flex-direction:column}
+ header .wrap{max-width:1400px;padding-top:10px;padding-bottom:10px;align-items:center;flex-wrap:nowrap}
+ header .k{font-size:11px}
+ header h1{font-size:28px}
+ header p{margin:2px 0 0;font-size:13.5px;max-width:none}
+ .help-btn{padding:6px 12px}
+ main{flex:1;min-height:0;display:flex}
+ main .wrap{max-width:1400px;width:100%;height:100%;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;padding-top:14px;padding-bottom:14px}
+ .panel{height:100%;overflow:auto;padding:14px 16px 6px}
+ .panel h2{font-size:18px;margin-bottom:8px}
+ .grp{margin-bottom:9px}
+ .lab{font-size:13.5px;margin-bottom:4px}
+ .seg{gap:5px}
+ .seg button{min-height:36px;padding:5px 8px;font-size:13px}
+ .hint{font-size:12px;margin-top:2px;line-height:1.3}
+ .auto{font-size:12.5px;padding:6px 9px;margin-top:6px}
+ .row{grid-template-columns:minmax(0,1fr) 108px}
+ .num{height:38px}
+ input[type=range]{height:24px}
+ .panel .small{font-size:12px;margin:4px 0 8px}
+ details{margin:2px 0 4px;padding-top:4px}
+ summary{min-height:30px;font-size:14px}
+ .res{height:100%;min-height:0;gap:10px}
+ .panes{flex:1;min-height:0;overflow:auto}
+ .card{padding:11px 12px}
+ .card .t{font-size:10.5px}
+ .card .s{font-size:12.5px}
+ .verdict{padding:12px 16px;font-size:15px;line-height:1.45}
+ .cmp{padding:12px 16px}
+ .cmp h3{font-size:16px;margin-bottom:6px}
+ .bar{margin:4px 0;font-size:13.5px;grid-template-columns:110px minmax(0,1fr) 92px}
+ .bar .tr{height:14px}
+ .grp2{padding-top:6px;margin-top:6px}
+ .pgrp[data-pg="2"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px}
+ .pgrp[data-pg="2"] .chint{grid-column:1/-1}
+ .pgrp[data-pg="2"] details,.pgrp[data-pg="2"] .small{grid-column:1/-1}
+ .row{grid-template-columns:minmax(0,1fr) 92px}
+ footer{flex:none}
+}
+@media(min-width:900px) and (max-height:760px){
+ header p,header .k{display:none}
+ header .wrap{padding-top:8px;padding-bottom:8px}
+ header h1{font-size:24px}
+ .seg button{min-height:32px}
+ .grp{margin-bottom:6px}
+ .auto{padding:4px 9px}
+}
+@media(min-width:900px){
+ footer .wrap{max-width:1400px;padding:6px 18px;font-size:12px}
+}
+/* ===== Celular: três passos, cada um cabe na tela ===== */
+@media(max-width:899px){
+ html,body{height:100%;overflow:hidden}
+ body{display:flex;flex-direction:column}
+ header .wrap{padding:8px 14px;align-items:center;flex-wrap:nowrap}
+ header .k,header p{display:none}
+ header h1{font-size:18px}
+ header .wrap>div:last-child{flex-direction:row!important;align-items:center!important}
+ header .wrap>div:last-child>*:not(button){display:none}
+ .help-btn{padding:6px 10px;font-size:11.5px;white-space:nowrap;flex:none}
+ header .wrap>div:first-child{min-width:0}
+ main{flex:1;min-height:0;display:flex;flex-direction:column}
+ .stepbar{display:flex;gap:6px;padding:8px 12px 2px;flex:none}
+ .stepbar button{flex:1;min-height:36px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#f6efe2;border-radius:999px;font:600 13px "Plus Jakarta Sans",sans-serif;color:var(--mute);cursor:pointer}
+ .stepbar button i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--beige);font-size:12px;color:var(--ink)}
+ body[data-pg="1"] .stepbar [data-go="1"],body[data-pg="2"] .stepbar [data-go="2"],body[data-pg="3"] .stepbar [data-go="3"]{background:var(--ink);border-color:var(--ink);color:#E9DEC9}
+ body[data-pg="1"] .stepbar [data-go="1"] i,body[data-pg="2"] .stepbar [data-go="2"] i,body[data-pg="3"] .stepbar [data-go="3"] i{background:var(--gold2)}
+ main .wrap{flex:1;min-height:0;overflow:auto;display:block;padding:8px 12px 10px}
+ .panel{background:none;border:0;box-shadow:none;padding:0}
+ .panel h2{display:none}
+ .pgrp,.res{display:none}
+ body[data-pg="1"] .pgrp[data-pg="1"],body[data-pg="2"] .pgrp[data-pg="2"]{display:block}
+ body[data-pg="3"] .res{display:flex;gap:10px}
+ .grp{margin-bottom:10px}
+ .lab{font-size:14px;margin-bottom:4px}
+ .seg{gap:5px}
+ .seg button{min-height:38px;padding:5px 8px;font-size:13.5px}
+ .hint{font-size:12px;margin-top:2px;line-height:1.3}
+ .auto{font-size:12.5px;padding:6px 9px}
+ .navbar{display:flex;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);flex:none}
+ .navbar button{flex:1;min-height:46px;border-radius:999px;border:1px solid var(--line);background:#f6efe2;color:var(--ink);font:700 15px "Sora",sans-serif;cursor:pointer}
+ #nv-next{background:#2f7d4f;border-color:#2f7d4f;color:#fff}
+ body[data-pg="1"] #nv-back,body[data-pg="3"] #nv-next{display:none}
+ footer{display:none}
+ .tab{font-size:12.5px;padding:0 6px;min-height:36px}
+ .card{padding:9px 8px}
+ .card .t{font-size:9px;letter-spacing:.04em}
+ .card .v{font-size:clamp(14px,4.4vw,18px)!important}
+ .card .s{font-size:11px}
+ .verdict{padding:12px 14px;font-size:14.5px;line-height:1.45}
+ .cmp{padding:12px 14px}
+ .cmp h3{font-size:16px;margin-bottom:6px}
+ .bar{margin:4px 0;font-size:12.5px;grid-template-columns:78px minmax(0,1fr) 78px;gap:6px}
+ .bar .tr{height:14px}
+ .grp2{padding-top:6px;margin-top:6px}
+}
+</style>
+<script>
+(()=>{
+const b=document.body,res=document.querySelector('.res');
+const mq=matchMedia('(max-width:899px)');
+const back=document.getElementById('nv-back'),next=document.getElementById('nv-next');
+function setPage(n){
+ n=Math.max(1,Math.min(3,n|0||1));b.dataset.pg=n;
+ if(next)next.textContent=n===1?'Próximo: valores':'Ver o resultado';
+ if(back)back.textContent=n===3?'Editar os dados':'Voltar';
+ const w=document.querySelector('main .wrap');if(w)w.scrollTop=0;
+}
+window.simSetPage=n=>{if(mq.matches)setPage(n)};
+window.simSetTab=t=>{
+ res.dataset.tab=t;
+ res.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t?'true':'false'));
+};
+res.querySelectorAll('.tab').forEach(x=>x.addEventListener('click',()=>window.simSetTab(x.dataset.t)));
+document.querySelectorAll('.stepbar [data-go]').forEach(x=>x.addEventListener('click',()=>setPage(+x.dataset.go)));
+if(back)back.addEventListener('click',()=>setPage((+b.dataset.pg||1)-1));
+if(next)next.addEventListener('click',()=>setPage((+b.dataset.pg||1)+1));
+setPage(1);
+})();
+</script>
 <script>
 (()=>{
 const $=i=>document.getElementById(i);
 const KEY='sim27_tour_v1';
 const steps=[
- {sel:'#g-reg',grp:true,t:'Regime da empresa',p:'Comece aqui. Escolha como a sua empresa paga imposto: Simples, Presumido ou Real.'},
- {sel:'#g-atv',grp:true,t:'O que você vende',p:'Revenda, fabricação ou serviço. Cada um tem uma conta diferente.'},
- {sel:'#g-cls',grp:true,t:'Regra do produto',p:'Alguns itens pagam menos CBS e IBS. Se não souber, deixe em regra geral.'},
- {sel:'#g-for',grp:true,t:'De quem você compra',p:'Define quanto crédito de imposto você aproveita nas compras.'},
- {sel:'#p',grp:true,t:'Preço de venda',p:'Digite ou arraste o preço que você cobra hoje, já com os impostos.'},
- {sel:'#c',grp:true,t:'Custo de compra',p:'Quanto você paga ao fornecedor por este produto.'},
- {sel:'details',t:'Alíquotas',p:'Já vêm preenchidas com valores de exemplo. Ajuste com os números do seu contador.'},
- {sel:'.cards',res:true,t:'A margem hoje e em 2027',p:'Veja quanto sobra por unidade hoje, em 2027 com o mesmo preço, e o preço para manter a margem.'},
- {sel:'.verdict',res:true,t:'O resumo',p:'Em uma frase: você perde, ganha ou fica igual, e quanto de crédito o seu cliente pode tomar.'},
- {sel:'#o-bars',res:true,t:'Para onde o imposto foi',p:'Compare imposto, crédito e margem, hoje e em 2027. Pronto, é só testar outros produtos!'}
+ {pg:1,sel:'#g-reg',grp:true,t:'Regime da empresa',p:'Comece aqui. Escolha como a sua empresa paga imposto: Simples, Presumido ou Real.'},
+ {pg:1,sel:'#g-atv',grp:true,t:'O que você vende',p:'Revenda, fabricação ou serviço. Cada um tem uma conta diferente.'},
+ {pg:1,sel:'#g-cls',grp:true,t:'Regra do produto',p:'Alguns itens pagam menos CBS e IBS. Se não souber, deixe em regra geral.'},
+ {pg:1,sel:'#g-for',grp:true,t:'De quem você compra',p:'Define quanto crédito de imposto você aproveita nas compras.'},
+ {pg:2,sel:'#p',grp:true,t:'Preço de venda',p:'Digite ou arraste o preço que você cobra hoje, já com os impostos.'},
+ {pg:2,sel:'#c',grp:true,t:'Custo de compra',p:'Quanto você paga ao fornecedor por este produto.'},
+ {pg:2,sel:'details',t:'Alíquotas',p:'Já vêm preenchidas com valores de exemplo. Ajuste com os números do seu contador.'},
+ {pg:3,sel:'.cards',res:true,t:'A margem hoje e em 2027',p:'Veja quanto sobra por unidade hoje, em 2027 com o mesmo preço, e o preço para manter a margem.'},
+ {pg:3,sel:'.verdict',res:true,t:'O resumo',p:'Em uma frase: você perde, ganha ou fica igual, e quanto de crédito o seu cliente pode tomar.'},
+ {pg:3,sel:'#o-bars',res:true,t:'Para onde o imposto foi',p:'Compare imposto, crédito e margem, hoje e em 2027. Pronto, é só testar outros produtos!'}
 ];
 const lockables=()=>steps.map(st=>{const el=document.querySelector(st.sel);return st.grp&&el?el.closest('.grp')||el:(st.sel==='#o-bars'?document.querySelector('#o-bars').closest('.cmp'):el)});
 let i=-1,locks=[];
@@ -342,6 +494,7 @@ function place(){
 }
 function show(n){
  i=n;const st=steps[i];
+ window.simSetPage&&window.simSetPage(st.pg);window.simSetTab&&window.simSetTab('sum');
  const L=lockables();locks=L;
  L.forEach((e,j)=>{if(e)e.classList.toggle('tour-lock',j>i)});
  $('tc-st').textContent='Passo '+(i+1)+' de '+steps.length;
@@ -361,7 +514,7 @@ $('tw-skip').onclick=()=>{$('tour-welcome').style.display='none';done()};
 $('tc-ok').onclick=()=>{i<steps.length-1?show(i+1):end()};
 $('tc-skip').onclick=end;
 $('tour-again').onclick=()=>welcome();
-addEventListener('resize',place);addEventListener('scroll',place,{passive:true});
+addEventListener('resize',place);addEventListener('scroll',place,{passive:true,capture:true});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(i>=0)end();else if($('tour-welcome').style.display==='flex'){$('tour-welcome').style.display='none';done()}}});
 let seen=false;try{seen=localStorage.getItem(KEY)==='1'}catch(e){}
 if(!seen)welcome();
