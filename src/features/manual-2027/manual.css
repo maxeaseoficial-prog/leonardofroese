@@ -1608,3 +1608,20 @@
 .mdsp .ty-ghost:hover { background: rgba(198, 164, 92, 0.16); }
 .mdsp .ty-ghost:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 3px; }
 .mdsp .ty-legal { margin: 36px 0 0; text-align: center; font-size: 13.5px; line-height: 1.5; color: var(--sepia); }
+
+/* ===== Cronômetro compacto no cabeçalho ===== */
+.mdsp .cdbar { background: #f6c431; color: #25231f; border-bottom: 1px solid rgba(37, 35, 31, 0.18); }
+.mdsp .cdbar-in { max-width: 1120px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; justify-content: center; gap: 22px; }
+.mdsp .cdbar-title { display: inline-flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 800; font-size: 17px; white-space: nowrap; }
+.mdsp .cdbar-units { display: flex; align-items: center; gap: 0; }
+.mdsp .cdbar-unit { display: flex; align-items: baseline; gap: 5px; }
+.mdsp .cdbar-unit b { font-family: "Inter", system-ui, sans-serif; font-weight: 300; font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.mdsp .cdbar-unit small { font-family: "Inter", system-ui, sans-serif; font-weight: 600; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; }
+.mdsp .cdbar-unit i { font-style: normal; font-family: "Inter", system-ui, sans-serif; font-weight: 300; font-size: 24px; line-height: 1; margin: 0 9px; opacity: 0.6; }
+@media (max-width: 640px) {
+  .mdsp .cdbar-in { flex-direction: column; gap: 3px; padding: 7px 12px 8px; }
+  .mdsp .cdbar-title { font-size: 14.5px; }
+  .mdsp .cdbar-unit b { font-size: 23px; }
+  .mdsp .cdbar-unit small { font-size: 8.5px; }
+  .mdsp .cdbar-unit i { font-size: 19px; margin: 0 6px; }
+}

@@ -103,27 +103,23 @@ function Countdown() {
     { v: t === null ? null : t % 60, l: "Seg" },
   ];
   return (
-    <section className="countdown" role="timer" aria-label="Tempo até a virada para 2027, horário de Brasília">
-      <div className="wrap">
-        <div className="cd-card" {...rv("pop", 0)}>
-          <div className="cd-grid" aria-hidden="true" />
-          <span className="cd-title">
-            <Clock size={22} strokeWidth={2.4} aria-hidden="true" />
-            Cronômetro da taxação
-          </span>
-          <p className="cd-sub">Tempo até a virada para 2027, horário de Brasília</p>
-          <div className="cd-units">
-            {parts.map((p, i) => (
-              <div className="cd-unit" key={p.l}>
-                <b>{p.v === null ? "--" : String(p.v).padStart(2, "0")}</b>
-                <small>{p.l}</small>
-                {i < parts.length - 1 && <i aria-hidden="true">:</i>}
-              </div>
-            ))}
-          </div>
+    <div className="cdbar" role="timer" aria-label="Tempo até a virada para 2027, horário de Brasília">
+      <div className="cdbar-in">
+        <span className="cdbar-title">
+          <Clock size={18} strokeWidth={2.5} aria-hidden="true" />
+          Cronômetro da taxação
+        </span>
+        <div className="cdbar-units">
+          {parts.map((p, i) => (
+            <div className="cdbar-unit" key={p.l}>
+              <b>{p.v === null ? "--" : String(p.v).padStart(2, "0")}</b>
+              <small>{p.l}</small>
+              {i < parts.length - 1 && <i aria-hidden="true">:</i>}
+            </div>
+          ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -307,6 +303,7 @@ function ManualLanding() {
 
   return (
     <div className="mdsp" ref={rootRef}>
+      <Countdown />
       <header className="top">
         <div className="wrap">
           <div className="brand">
@@ -332,7 +329,6 @@ function ManualLanding() {
             </picture>
           </div>
         </div>
-        <Countdown />
         <section className="hero" aria-labelledby="hero-title">
           <div className="wrap">
             <div>
