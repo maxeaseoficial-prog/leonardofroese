@@ -1854,3 +1854,85 @@
 .mdsp .ty-calc-btn { margin-top: 12px; background: var(--ink); border-color: var(--ink); color: var(--cream); display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; background-image: none; box-shadow: 0 10px 22px rgba(37, 35, 31, 0.22); }
 .mdsp .ty-calc-btn:hover { filter: brightness(1.15); }
 @media (max-width: 860px) { .mdsp .ty-calc-btn { margin-top: 8px; width: 100%; } .mdsp .ty-calc-btn svg:first-child { display: none; } }
+
+/* ===== Ajustes de celular (revisão) ===== */
+@media (max-width: 860px) {
+  /* carrosséis alinhados à margem do texto, com um pedaço do próximo card à vista */
+  .mdsp .pain-grid,
+  .mdsp .who,
+  .mdsp .timeline,
+  .mdsp .inside .items {
+    margin-inline: -24px !important;
+    padding: 4px 24px 14px !important;
+    scroll-padding-inline: 24px;
+    gap: 12px;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+  }
+  .mdsp .pain-grid > *,
+  .mdsp .who > *,
+  .mdsp .timeline > *,
+  .mdsp .inside .items > li {
+    flex: 0 0 84% !important;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    box-sizing: border-box;
+  }
+  .mdsp .pain-card,
+  .mdsp .who-card { height: auto; }
+
+  /* ofertas: um card embaixo do outro */
+  .mdsp .offers-sec .offers {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+    margin-inline: 0 !important;
+    padding: 0 !important;
+    gap: 16px;
+  }
+  .mdsp .offers-sec .offers > * { flex: none !important; width: auto; }
+  .mdsp .offers-sec .offer { padding-top: 22px; }
+  .mdsp .offers-sec .offer.best { padding-top: 30px; }
+  .mdsp .offers-sec .offer-img { height: 130px; width: auto; max-width: 100%; }
+  .mdsp .offers-sec .offer .buy { font-size: 17px; padding: 0 18px; white-space: nowrap; width: 100%; justify-content: center; }
+  .mdsp .offers-sec .offer .buy-wrap { width: 100%; }
+
+  /* fotos sem distorcer: altura definida, largura segue a proporção */
+  .mdsp .sec.dark .author .photo img {
+    width: auto !important;
+    height: min(230px, 28svh) !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    object-fit: contain;
+    margin-inline: auto;
+  }
+  .mdsp .sec.dark .inside .shot img,
+  .mdsp .inside .shot img {
+    width: auto !important;
+    height: min(250px, 30svh) !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    object-fit: contain;
+    margin-inline: auto;
+  }
+  .mdsp .calc-art img {
+    width: auto !important;
+    height: min(190px, 24svh) !important;
+    max-height: none !important;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  /* brilho atrás do livro sem borda retangular */
+  .mdsp .sec.dark .inside .shot::before {
+    inset: 0;
+    background: radial-gradient(ellipse closest-side, rgba(198, 164, 92, 0.34), transparent);
+  }
+
+  /* barra fixa mais compacta e com espaço no fim de cada seção */
+  .mdsp .sticky-cta { padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .mdsp .sticky-cta .buy { min-height: 50px; font-size: 18px; }
+  .mdsp main > section:not(.hero) { padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important; }
+}
