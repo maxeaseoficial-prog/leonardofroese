@@ -27,7 +27,7 @@ import "@/features/manual-2027/manual.css";
 // Troque pelo link de checkout quando estiver pronto.
 const CHECKOUT_URL = "#comprar";
 // Links separados: só o livro, ou livro mais a calculadora.
-const CHECKOUT_URL_BOOK = "#comprar-livro";
+const CHECKOUT_URL_BOOK = "https://pay.kiwify.com.br/9aJ1iHg";
 const CHECKOUT_URL_BUNDLE = "#comprar-livro-calculadora";
 const BUTTON_LABEL = "Quero o meu";
 
