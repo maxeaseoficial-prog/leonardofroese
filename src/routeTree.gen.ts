@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ManualdesobrevivenciaRouteImport } from './routes/manualdesobrevivencia'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as ObrigadoManualRouteImport } from './routes/obrigado-manual'
+import { Route as ObrigadoManualCalculadoraRouteImport } from './routes/obrigado-manual-calculadora'
 import { Route as RpmRouteImport } from './routes/rpm'
 import { Route as SimuladorDePrecoRouteImport } from './routes/simulador-de-preco'
 import { Route as SimuladorDePreChar231oRouteImport } from './routes/simulador-de-preço'
@@ -51,6 +52,12 @@ const ObrigadoManualRoute = ObrigadoManualRouteImport.update({
   path: '/obrigado-manual',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ObrigadoManualCalculadoraRoute =
+  ObrigadoManualCalculadoraRouteImport.update({
+    id: '/obrigado-manual-calculadora',
+    path: '/obrigado-manual-calculadora',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const RpmRoute = RpmRouteImport.update({
   id: '/rpm',
   path: '/rpm',
@@ -143,6 +150,7 @@ export interface FileRoutesByFullPath {
   '/manualdesobrevivencia': typeof ManualdesobrevivenciaRoute
   '/obrigado': typeof ObrigadoRoute
   '/obrigado-manual': typeof ObrigadoManualRoute
+  '/obrigado-manual-calculadora': typeof ObrigadoManualCalculadoraRoute
   '/rpm': typeof RpmRoute
   '/simulador-de-preco': typeof SimuladorDePrecoRoute
   '/simulador-de-preço': typeof SimuladorDePreChar231oRoute
@@ -166,6 +174,7 @@ export interface FileRoutesByTo {
   '/manualdesobrevivencia': typeof ManualdesobrevivenciaRoute
   '/obrigado': typeof ObrigadoRoute
   '/obrigado-manual': typeof ObrigadoManualRoute
+  '/obrigado-manual-calculadora': typeof ObrigadoManualCalculadoraRoute
   '/rpm': typeof RpmRoute
   '/simulador-de-preco': typeof SimuladorDePrecoRoute
   '/simulador-de-preço': typeof SimuladorDePreChar231oRoute
@@ -190,6 +199,7 @@ export interface FileRoutesById {
   '/manualdesobrevivencia': typeof ManualdesobrevivenciaRoute
   '/obrigado': typeof ObrigadoRoute
   '/obrigado-manual': typeof ObrigadoManualRoute
+  '/obrigado-manual-calculadora': typeof ObrigadoManualCalculadoraRoute
   '/rpm': typeof RpmRoute
   '/simulador-de-preco': typeof SimuladorDePrecoRoute
   '/simulador-de-preço': typeof SimuladorDePreChar231oRoute
@@ -215,6 +225,7 @@ export interface FileRouteTypes {
     | '/manualdesobrevivencia'
     | '/obrigado'
     | '/obrigado-manual'
+    | '/obrigado-manual-calculadora'
     | '/rpm'
     | '/simulador-de-preco'
     | '/simulador-de-preço'
@@ -238,6 +249,7 @@ export interface FileRouteTypes {
     | '/manualdesobrevivencia'
     | '/obrigado'
     | '/obrigado-manual'
+    | '/obrigado-manual-calculadora'
     | '/rpm'
     | '/simulador-de-preco'
     | '/simulador-de-preço'
@@ -261,6 +273,7 @@ export interface FileRouteTypes {
     | '/manualdesobrevivencia'
     | '/obrigado'
     | '/obrigado-manual'
+    | '/obrigado-manual-calculadora'
     | '/rpm'
     | '/simulador-de-preco'
     | '/simulador-de-preço'
@@ -285,6 +298,7 @@ export interface RootRouteChildren {
   ManualdesobrevivenciaRoute: typeof ManualdesobrevivenciaRoute
   ObrigadoRoute: typeof ObrigadoRoute
   ObrigadoManualRoute: typeof ObrigadoManualRoute
+  ObrigadoManualCalculadoraRoute: typeof ObrigadoManualCalculadoraRoute
   RpmRoute: typeof RpmRoute
   SimuladorDePrecoRoute: typeof SimuladorDePrecoRoute
   SimuladorDePreChar231oRoute: typeof SimuladorDePreChar231oRoute
@@ -332,6 +346,13 @@ declare module '@tanstack/react-router' {
       path: '/obrigado-manual'
       fullPath: '/obrigado-manual'
       preLoaderRoute: typeof ObrigadoManualRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/obrigado-manual-calculadora': {
+      id: '/obrigado-manual-calculadora'
+      path: '/obrigado-manual-calculadora'
+      fullPath: '/obrigado-manual-calculadora'
+      preLoaderRoute: typeof ObrigadoManualCalculadoraRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rpm': {
@@ -461,6 +482,7 @@ const rootRouteChildren: RootRouteChildren = {
   ManualdesobrevivenciaRoute: ManualdesobrevivenciaRoute,
   ObrigadoRoute: ObrigadoRoute,
   ObrigadoManualRoute: ObrigadoManualRoute,
+  ObrigadoManualCalculadoraRoute: ObrigadoManualCalculadoraRoute,
   RpmRoute: RpmRoute,
   SimuladorDePrecoRoute: SimuladorDePrecoRoute,
   SimuladorDePreChar231oRoute: SimuladorDePreChar231oRoute,

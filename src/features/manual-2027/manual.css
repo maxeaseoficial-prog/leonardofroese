@@ -1851,3 +1851,6 @@
 .mdsp.ty .ty-steps { display: block; }
 .mdsp.ty .ty-hero { flex-direction: row; }
 @media (max-width: 860px) { .mdsp.ty .ty-hero { flex-direction: column; } }
+.mdsp .ty-calc-btn { margin-top: 12px; background: var(--ink); border-color: var(--ink); color: var(--cream); display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; background-image: none; box-shadow: 0 10px 22px rgba(37, 35, 31, 0.22); }
+.mdsp .ty-calc-btn:hover { filter: brightness(1.15); }
+@media (max-width: 860px) { .mdsp .ty-calc-btn { margin-top: 8px; width: 100%; } .mdsp .ty-calc-btn svg:first-child { display: none; } }

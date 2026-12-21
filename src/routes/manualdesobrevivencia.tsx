@@ -28,7 +28,7 @@ import "@/features/manual-2027/manual.css";
 const CHECKOUT_URL = "#comprar";
 // Links separados: só o livro, ou livro mais a calculadora.
 const CHECKOUT_URL_BOOK = "https://pay.kiwify.com.br/9aJ1iHg";
-const CHECKOUT_URL_BUNDLE = "#comprar-livro-calculadora";
+const CHECKOUT_URL_BUNDLE = "https://pay.kiwify.com.br/AHxzYvn";
 const BUTTON_LABEL = "Quero o meu";
 
 const pageTitle = "Manual de Sobrevivência 2027 para Empresários | Leonardo Froese";

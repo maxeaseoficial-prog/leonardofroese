@@ -4,7 +4,7 @@ import "@/features/manual-2027/manual.css";
 
 const PDF_URL = "/materiais/manual-de-sobrevivencia-2027.pdf";
 const PDF_NAME = "Manual de Sobrevivencia 2027.pdf";
-
+const title = "Obrigado pela compra | Manual de Sobrevivência 2027";
 
 export const Route = createFileRoute("/obrigado-manual")({
   head: () => ({
