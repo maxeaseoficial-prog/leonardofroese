@@ -1936,3 +1936,22 @@
   .mdsp .sticky-cta .buy { min-height: 50px; font-size: 18px; }
   .mdsp main > section:not(.hero) { padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important; }
 }
+
+/* Celular: cards de carrossel não animam para cima (ficavam cortados/afundados ao arrastar) */
+@media (max-width: 860px) {
+  .mdsp .pain-grid,
+  .mdsp .who,
+  .mdsp .timeline,
+  .mdsp .inside .items {
+    overflow-y: hidden !important;
+    touch-action: pan-x pan-y;
+  }
+  .mdsp.is-ready .pain-grid > [data-reveal],
+  .mdsp.is-ready .who > [data-reveal],
+  .mdsp.is-ready .timeline > [data-reveal],
+  .mdsp.is-ready .inside .items > [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: border-color 0.3s, box-shadow 0.3s !important;
+  }
+}
