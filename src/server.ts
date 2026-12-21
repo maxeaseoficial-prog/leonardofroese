@@ -56,6 +56,10 @@ export default {
       secureResponse.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
       secureResponse.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
       secureResponse.headers.set("X-XSS-Protection", "1; mode=block");
+      secureResponse.headers.set(
+        "Content-Security-Policy",
+        "frame-ancestors 'self' https://*.lovable.app https://*.lovable.dev https://*.lovableproject.com",
+      );
       
       return await normalizeCatastrophicSsrResponse(secureResponse);
     } catch (error) {

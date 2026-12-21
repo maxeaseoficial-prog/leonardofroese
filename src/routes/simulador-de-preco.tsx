@@ -8,13 +8,13 @@ export const Route = createFileRoute("/simulador-de-preco")({
   head: () => ({
     meta: [
       { title },
+      { name: "robots", content: "noindex, nofollow" },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "/images/manual/banner.webp" },
     ],
-    links: [{ rel: "canonical", href: "https://www.leonardofroese.com.br/simulador-de-preco" }],
   }),
   component: SimuladorPage,
 });

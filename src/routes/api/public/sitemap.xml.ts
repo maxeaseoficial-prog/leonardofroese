@@ -8,7 +8,6 @@ export const Route = createFileRoute('/api/public/sitemap/xml')({
         const pages = [
           '',
           '/manualdesobrevivencia',
-          '/simulador-de-preco',
           // Add other public routes here as they are created
         ];
 

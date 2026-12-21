@@ -10,7 +10,7 @@ const GATEWAY_URL = "https://connector-gateway.lovable.dev/resend";
 const NOTIFY_EMAIL = "leonardo.froese@gmail.com";
 
 const escapeHtml = (value: string) =>
-  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
 const row = (label: string, value: string) =>
   `<tr>
@@ -29,7 +29,23 @@ export const submitDiagnostic = createServerFn({ method: "POST" })
       if (!data?.contact?.email || !Array.isArray(data.answers) || data.answers.length < 12) {
         throw new Error("Dados do diagnóstico incompletos");
       }
-      return data;
+      const fields = ["nome", "whatsapp", "email", "empresa", "segmento", "faturamento", "colaboradores", "papel"] as const;
+      const contact = {} as DiagnosticContact;
+      for (const f of fields) {
+        const v = data.contact[f];
+        if (v != null && typeof v !== "string") throw new Error("Dados inválidos");
+        contact[f] = String(v ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, 160);
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact.email)) throw new Error("E-mail inválido");
+      if (data.answers.length > 40 || !data.answers.every((a) => Number.isInteger(a) && a >= 0 && a < 20)) {
+        throw new Error("Respostas inválidas");
+      }
+      const utm: Record<string, string> = {};
+      for (const [k, v] of Object.entries(data.utm ?? {}).slice(0, 12)) {
+        utm[String(k).slice(0, 40)] = String(v).slice(0, 200);
+      }
+      const source = data.source === "live" ? "live" : data.source === "raio-x" ? "raio-x" : undefined;
+      return { contact, answers: data.answers, utm, source };
     },
   )
   .handler(async ({ data }) => {
