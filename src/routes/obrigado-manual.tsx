@@ -5,27 +5,6 @@ import "@/features/manual-2027/manual.css";
 const PDF_URL = "/materiais/manual-de-sobrevivencia-2027.pdf";
 const PDF_NAME = "Manual de Sobrevivencia 2027.pdf";
 
-// Força o download do arquivo (em vez de abrir o PDF no navegador).
-// Se algo falhar, o link normal continua funcionando como reserva.
-async function baixarPdf(e: React.MouseEvent<HTMLAnchorElement>) {
-  e.preventDefault();
-  try {
-    const res = await fetch(PDF_URL);
-    if (!res.ok) throw new Error("falha no download");
-    const blob = await res.blob();
-    const url = URL.createObjectURL(new Blob([blob], { type: "application/octet-stream" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = PDF_NAME;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
-  } catch {
-    window.location.href = PDF_URL;
-  }
-}
-const title = "Obrigado pela compra | Manual de Sobrevivência 2027";
 
 export const Route = createFileRoute("/obrigado-manual")({
   head: () => ({
@@ -75,7 +54,7 @@ function Obrigado() {
               O seu Manual de Sobrevivência 2027 para Empresários está pronto para baixar.
             </p>
             <span className="buy-wrap">
-              <a className="buy" id="ty-download" href={PDF_URL} download={PDF_NAME} onClick={baixarPdf}>
+              <a className="buy" id="ty-download" href={PDF_URL} download={PDF_NAME}>
                 <Download size={24} strokeWidth={2.6} aria-hidden="true" />
                 Baixar o manual em PDF
               </a>
