@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Calculator, CalendarDays, CheckCircle2, Download, ListChecks, FileText } from "lucide-react";
+import { CalendarDays, CheckCircle2, Download, ListChecks, FileText } from "lucide-react";
 import "@/features/manual-2027/manual.css";
 
 const PDF_URL = "/materiais/manual-de-sobrevivencia-2027.pdf";
@@ -67,13 +67,24 @@ function Obrigado() {
 
       <main className="wrap ty-main">
         <section className="ty-hero">
-          <CheckCircle2 className="ty-check" size={54} strokeWidth={1.8} aria-hidden="true" />
-          <p className="ty-kicker">Compra confirmada</p>
-          <h1>Obrigado pela confiança.</h1>
-          <p className="ty-lead">
-            O seu Manual de Sobrevivência 2027 para Empresários está pronto para baixar.
-          </p>
-
+          <div className="ty-text">
+            <CheckCircle2 className="ty-check" size={46} strokeWidth={1.8} aria-hidden="true" />
+            <p className="ty-kicker">Compra confirmada</p>
+            <h1>Obrigado pela confiança.</h1>
+            <p className="ty-lead">
+              O seu Manual de Sobrevivência 2027 para Empresários está pronto para baixar.
+            </p>
+            <span className="buy-wrap">
+              <a className="buy" id="ty-download" href={PDF_URL} download={PDF_NAME} onClick={baixarPdf}>
+                <Download size={24} strokeWidth={2.6} aria-hidden="true" />
+                Baixar o manual em PDF
+              </a>
+            </span>
+            <p className="ty-note">
+              Salve o arquivo no celular ou no computador. O comprovante da compra chega no e-mail
+              cadastrado.
+            </p>
+          </div>
           <img
             className="ty-book"
             src="/images/manual/oferta-livro.webp"
@@ -81,17 +92,6 @@ function Obrigado() {
             height={650}
             alt="Livro Manual de Sobrevivência 2027 para Empresários"
           />
-
-          <span className="buy-wrap">
-            <a className="buy" id="ty-download" href={PDF_URL} download={PDF_NAME} onClick={baixarPdf}>
-              <Download size={24} strokeWidth={2.6} aria-hidden="true" />
-              Baixar o manual em PDF
-            </a>
-          </span>
-          <p className="ty-note">
-            Salve o arquivo no celular ou no computador. O comprovante da compra chega no e-mail
-            cadastrado.
-          </p>
         </section>
 
         <section className="ty-steps" aria-label="Por onde começar">
@@ -108,18 +108,6 @@ function Obrigado() {
               </li>
             ))}
           </ol>
-        </section>
-
-        <section className="ty-calc">
-          <Calculator size={34} strokeWidth={1.8} aria-hidden="true" />
-          <div>
-            <h2>Levou também a calculadora?</h2>
-            <p>O Simulador de Preço 2027 é um sistema online. Acesse por aqui.</p>
-          </div>
-          <a className="ty-ghost" href="/simulador-de-preco">
-            Abrir o simulador
-            <ArrowRight size={20} strokeWidth={2.4} aria-hidden="true" />
-          </a>
         </section>
 
         <p className="ty-legal">
